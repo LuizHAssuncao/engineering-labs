@@ -1,0 +1,7 @@
+services:
+  api:
+    build:
+      secrets: [ca_bundle]
+secrets:
+  ca_bundle:
+    file: ${LAB_CA_BUNDLE:?Set LAB_CA_BUNDLE to a PEM trust bundle}

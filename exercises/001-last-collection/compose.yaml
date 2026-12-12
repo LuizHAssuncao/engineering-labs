@@ -1,0 +1,31 @@
+name: last-collection
+services:
+  db:
+    build: ./db
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "track_io_timing=on"]
+    environment:
+      POSTGRES_DB: dispatch
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "postgres", "-d", "dispatch"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://courier@db:5432/dispatch?sslmode=disable&application_name=dispatch
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LAB_PORT:-8096}:8096"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8096/healthz"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+volumes:
+  data:

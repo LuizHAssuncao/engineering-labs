@@ -1,0 +1,27 @@
+# Maintaining Engineering Labs
+
+Build a long-lived collection of realistic exercises for experienced engineers. The aim is to develop judgment through evidence, experiments and defensible decisions. Read the catalog, [authoring guide](docs/authoring.md), [starter brief](templates/exercise/README.md) and any local instructions first. A learner may request help with an existing lab. Respect their requested hint level and leave the starting state intact.
+
+## Scope and structure
+
+- Inspect the current branch, working tree and target paths. Preserve existing edits. For new work choose the next free three-digit number and a neutral business or project slug. The full folder name is the stable ID. Use `exercises/NNN-slug/` and publish the edition in its README.
+- Copy `templates/exercise/`, fill it in and remove prompts and irrelevant sections. Include purpose, scenario or task, environment, constraints, expected output and measurable evaluation criteria. Register exactly one row in the root catalog with ID, title, format, difficulty, time and prerequisites. Check relative links.
+- Keep source, fixtures, manifests, checks and infrastructure inside that directory. No root runtime, shared build graph or dependency on other exercises. Pin tools and third-party libraries where practical. Commit lockfiles and record any unavoidable variability.
+- Match the tools to the exercise. An architecture review can use a decision memo and a rubric. A systems experiment can use a harness and a measurement protocol. An implementation can use black-box conformance tests. Choose any suitable language. Use Compose for reproducible services when useful. Omit irrelevant commands. Give equivalent commands for non-Make environments.
+- Prefer `make start`, `stop`, `reset`, `test`, `load` and `verify` where applicable. Document what each mutates, which checks pass on entry and which evaluate the finished work. Scope networks, ports, volumes and cleanup to one lab. Keep diagnostics local. Use synthetic inputs and public dependencies. Exclude credentials, real customer information, proprietary code and paid service requirements.
+
+## Protect the learner
+
+Treat the starting checkout and every Git object as learner-visible. The public brief describes the problem, constraints and tools. Leave the investigation and design choices to the learner. Use natural names and comments. Review paths, identifiers, tests, assertions, fixtures, logs printed by default, branch names, commit subjects, diffs, PR text, progress messages and final summaries for clues. No targeted TODOs, answer-shaped test output or leading diagnostic queries. Raw operational evidence should be available on demand.
+
+Never write private material anywhere inside this checkout, even to ignored files, a stash, a temporary branch, a linked worktree or an earlier commit. Use an independent filesystem copy with no learner Git metadata for the reference implementation. Keep solution diffs, explanations, evidence and measurements out of transcripts and CI artifacts visible to learners. Never publish an answer as a PR. If a leak is found, stop publication and tell the owner privately without repeating the content. Preserve existing history.
+
+Use a durable private location controlled by the owner. The default location is the sibling `engineering-labs-private/<id>/instructor/<edition>/` outside the repository. Keep each hint in a separate numbered file. Include a debrief, evidence, alternatives, evaluation rubric, reading and a tested reference implementation or exemplar appropriate to the format. Identify the exact starting revision or source hashes there. Provide a private archive before an ephemeral workspace disappears. Check access, contents and association. Give the owner access instructions only. Never read another exercise's instructor material or personal attempts for inspiration without a request.
+
+## Quality gate
+
+1. Define the success criteria before implementing. Include realistic competing constraints and observable consequences. For an incident choose one main mechanism, reproducible conditions, believable business impact, and a 60–120 minute scope unless requested otherwise. Avoid contrived delays, riddles and arbitrary knobs. For other formats set an appropriate time and difficulty.
+2. Validate the clean starting state and ordinary use. For incidents exercise the normal and elevated profiles, reproduce the symptoms, confirm diagnostic evidence and test recovery. Include correctness, integrity and side-effect checks that catch shortcuts. Bound workloads and record how to rerun them.
+3. Test the private exemplar against the same criteria in isolation. Calibrate performance gates with real repeated measurements and allow for hardware variability. Evaluate other valid designs on their merits. For qualitative work, score a sample and a counterexample with the rubric.
+4. Restore the starting state. Rehearse the instructions with only tracked learner files in a clean copy. Recheck the catalog, spoiler boundary and Git history. Run affected checks for older labs if touched. Report only learner-safe outcomes and actual limitations. Never claim a result you did not observe.
+5. Preserve old IDs, contracts and starting points. Change an existing lab only within the requested scope. For incompatible redesigns create a new ID or explicitly version the starting revision and private materials so earlier attempts remain reproducible. Keep provider-specific state and private learning records outside the curriculum.
